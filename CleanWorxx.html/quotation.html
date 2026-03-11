@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cleanworx | Quotation</title>
+<link rel="stylesheet" href="quotation.css">
+<script src="transition.js" defer></script>
+<script src="quotation.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cvppvcndydrrjfhoakof.supabase.co"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav class="glass-nav">
+    <div class="nav-container">
+        <div class="logo">Cleanworx</div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="quotation.html">Quotation</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+
+<section class="glass">
+<h1>Request a Quotation</h1>
+<p>Cleanworx Domestic Services</p>
+</section>
+
+<!-- ================= QUOTATION FORM ================= -->
+
+<section>
+
+<form id="quotationForm" class="glass">
+
+<h2 id="q_total">Total Estimate: ₱0</h2>
+<h3 id="q_downpayment"></h3>
+
+<h3>Client Information</h3>
+
+<input type="text" id="q_name" placeholder="Full Name" required>
+<input type="email" id="q_email" placeholder="Email" required>
+<input type="text" id="q_phone" placeholder="Phone Number" required>
+<input type="text" id="q_address" placeholder="Complete Address" required>
+
+<textarea id="q_instruction" placeholder="Special Instructions (Optional)"></textarea>
+
+<hr>
+
+<h3>Main Cleaning Service</h3>
+
+<label>Service Type</label>
+<select id="q_service" onchange="calculateQuotation()">
+<option value="95">Spick & Span (₱95/sqm)</option>
+<option value="75">General Cleaning (₱75/sqm)</option>
+<option value="85">Move In/Out (₱85/sqm)</option>
+<option value="110">Post Construction (₱110/sqm)</option>
+</select>
+
+<label>Property Size (sqm)</label>
+<input type="number" id="q_sqm" onchange="calculateQuotation()" required>
+
+<div id="q_cleanerInfo" style="font-weight:bold; margin:10px 0;"></div>
+
+<hr>
+
+<h3>Optional Top Ups</h3>
+
+<label>Clothes Folding (₱250 per 30 mins)</label>
+<input type="number" id="q_folding" value="0" onchange="calculateQuotation()">
+
+<label>Steam Cleaning (₱300 per 30 mins)</label>
+<input type="number" id="q_steam" value="0" onchange="calculateQuotation()">
+
+<label>Mold Removal (₱600 per 500ml)</label>
+<input type="number" id="q_mold" value="0" onchange="calculateQuotation()">
+
+<hr>
+
+<h3>Upholstery</h3>
+
+<label>Gaming Chair (₱1,000)</label>
+<input type="number" id="q_gaming" value="0" onchange="calculateQuotation()">
+
+<label>Dining Chair (₱1,000)</label>
+<input type="number" id="q_dining" value="0" onchange="calculateQuotation()">
+
+<label>Solo Seater Sofa (₱1,750)</label>
+<input type="number" id="q_solo" value="0" onchange="calculateQuotation()">
+
+<label>Two Seater Sofa (₱2,250)</label>
+<input type="number" id="q_two" value="0" onchange="calculateQuotation()">
+
+<label>Three Seater Sofa (₱3,050)</label>
+<input type="number" id="q_three" value="0" onchange="calculateQuotation()">
+
+<label>Four Seater Sofa (₱3,750)</label>
+<input type="number" id="q_four" value="0" onchange="calculateQuotation()">
+
+<label>Carpet/Rugs (sqm @ ₱300)</label>
+<input type="number" id="q_carpet" value="0" onchange="calculateQuotation()">
+
+<hr>
+
+<button type="button" onclick="confirmBooking()">Confirm Booking</button>
+
+</form>
+
+</section>
+
+<footer style="text-align:center; margin:40px 0;">
+© 2026 Cleanworx Domestic Services
+</footer>
+
+<!-- ================= VIBER BUTTON ================= -->
+
+<a href="viber://chat?number=%2B639166069400&text=Hi%20Cleanworx%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services."
+   class="viber-cta"
+   target="_blank">
+
+    <div class="viber-icon">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="white">
+            <path d="M12 2C6.48 2 2 6.04 2 10.88c0 2.61 1.42 4.96 3.67 6.54V22l4.15-2.27c.7.19 1.44.29 2.18.29 5.52 0 10-4.04 10-8.88S17.52 2 12 2z"/>
+        </svg>
+    </div>
+
+</a>
+
+<!-- ===== SUCCESS MODAL ===== -->
+
+<div id="successModal" class="modal">
+
+    <div class="modal-content glass">
+
+        <div class="success-animation">
+            <div class="checkmark-circle">
+                <div class="checkmark draw"></div>
+            </div>
+        </div>
+
+        <div class="confetti-container" id="confetti"></div>
+
+        <h2>Booking Confirmed</h2>
+
+        <p id="modalReference"></p>
+
+        <p class="success-subtext">
+            Our Cleanworx team will contact you shortly.
+        </p>
+
+        <button onclick="closeModal()">Close</button>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

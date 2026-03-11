@@ -1,0 +1,297 @@
+/* ===================== */
+/* BASE DESIGN SYSTEM */
+/* ===================== */
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, #1e2a38, #2f3e52);
+color: white;
+padding-top: 120px;
+transition: 0.4s ease;
+}
+
+/* ===================== */
+/* GLASS NAVIGATION */
+/* ===================== */
+
+.glass-nav {
+position: fixed;
+top: 20px;
+left: 50%;
+transform: translateX(-50%);
+width: 92%;
+max-width: 1200px;
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+z-index: 1000;
+}
+
+.nav-container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 30px;
+}
+
+.logo {
+font-size: 20px;
+font-weight: bold;
+color: white;
+}
+
+.nav-links a {
+margin-left: 25px;
+text-decoration: none;
+color: white;
+position: relative;
+transition: 0.3s;
+}
+
+.nav-links a::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: -5px;
+width: 0%;
+height: 2px;
+background: #00c3ff;
+transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+width: 100%;
+}
+
+/* ===================== */
+/* HAMBURGER MENU */
+/* ===================== */
+
+.hamburger {
+display: flex;
+flex-direction: column;
+cursor: pointer;
+gap: 6px;
+z-index: 1100;
+}
+
+.hamburger span {
+width: 28px;
+height: 3px;
+background: white;
+border-radius: 3px;
+transition: 0.3s;
+}
+
+/* Hide menu initially */
+.nav-links {
+position: absolute;
+top: 80px;
+right: 20px;
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(15px);
+border-radius: 20px;
+padding: 20px 30px;
+display: flex;
+flex-direction: column;
+gap: 15px;
+opacity: 0;
+pointer-events: none;
+transform: translateY(-10px);
+transition: 0.3s ease;
+}
+
+/* Show menu when active */
+.nav-links.active {
+opacity: 1;
+pointer-events: auto;
+transform: translateY(0);
+}
+
+/* Animate hamburger into X */
+.hamburger.active span:nth-child(1) {
+transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ===================== */
+/* GLASS CARD */
+/* ===================== */
+
+.glass {
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(15px);
+padding: 50px;
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+max-width: 900px;
+margin: 50px auto;
+}
+
+/* ===================== */
+/* BUTTONS */
+/* ===================== */
+
+.btn, button {
+background: linear-gradient(135deg, #00c3ff, #7360F2);
+color: white;
+padding: 14px 28px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+font-weight: bold;
+transition: 0.3s;
+}
+
+.btn:hover, button:hover {
+transform: scale(1.05);
+}
+
+/* ===================== */
+/* FORMS */
+/* ===================== */
+
+form {
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(15px);
+padding: 40px;
+border-radius: 20px;
+max-width: 700px;
+margin: 40px auto;
+}
+
+input, select, textarea {
+width: 100%;
+padding: 12px;
+margin: 12px 0;
+border-radius: 10px;
+border: none;
+outline: none;
+}
+
+/* ===================== */
+/* PAGE TRANSITION */
+/* ===================== */
+
+.page-enter {
+animation: slideIn 0.6s ease forwards;
+}
+
+.page-exit {
+animation: slideOut 0.5s ease forwards;
+}
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideOut {
+from { opacity: 1; transform: translateY(0); }
+to { opacity: 0; transform: translateY(-20px); }
+}
+
+/* ===================== */
+/* SCROLL REVEAL */
+/* ===================== */
+
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: all 0.6s ease;
+}
+
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ===================== */
+/* VIBER CTA */
+/* ===================== */
+
+.viber-cta {
+position: fixed;
+bottom: 25px;
+right: 25px;
+width: 65px;
+height: 65px;
+background: linear-gradient(135deg, #7360F2, #5b4bd6);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+z-index: 999;
+animation: pulse 2s infinite, bounceSoft 5s infinite;
+transition: 0.3s;
+}
+
+.viber-cta:hover {
+transform: scale(1.15);
+animation: none;
+}
+
+@keyframes pulse {
+0% { box-shadow: 0 0 0 0 rgba(115,96,242,0.6); }
+70% { box-shadow: 0 0 0 15px rgba(115,96,242,0); }
+100% { box-shadow: 0 0 0 0 rgba(115,96,242,0); }
+}
+
+@keyframes bounceSoft {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-6px); }
+}
+
+/* ===================== */
+/* PAGE SPECIFIC */
+/* ===================== */
+
+/* HOME */
+.hero-title {
+font-size: 48px;
+margin-bottom: 20px;
+}
+
+.hero-subtitle {
+opacity: 0.8;
+}
+
+/* CONTACT */
+.contact-wrapper {
+max-width: 600px;
+margin: 40px auto;
+text-align: center;
+}
+
+/* ===================== */
+/* GLOBAL TEXT ALIGNMENT */
+/* ===================== */
+
+h1, h2, h3, p {
+text-align: center;
+}
+
+section {
+text-align: center;
+}
+
+.glass {
+text-align: center;
+}
